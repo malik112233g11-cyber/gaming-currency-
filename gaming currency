@@ -1,0 +1,28 @@
+let selectedPackage = null;
+
+function selectPackage(coins, price) {
+    selectedPackage = { coins, price };
+    document.getElementById('selected-package').textContent = `Selected: ${coins} Coins for $${price}`;
+    document.getElementById('purchase-form').style.display = 'block';
+}
+
+document.getElementById('payment-form').addEventListener('submit', function(event) {
+    event.preventDefault();
+    
+    const email = document.getElementById('email').value;
+    const gameId = document.getElementById('game-id').value;
+    
+    if (!selectedPackage) {
+        alert('Please select a package first.');
+        return;
+    }
+    
+    // Mock payment processing (replace with real API)
+    alert(`Payment processed! ${selectedPackage.coins} coins will be added to ${gameId}. Confirmation sent to ${email}.`);
+    
+    // Reset form
+    document.getElementById('payment-form').reset();
+    document.getElementById('purchase-form').style.display = 'none';
+    selectedPackage = null;
+    document.getElementById('selected-package').textContent = 'Selected: None';
+});
